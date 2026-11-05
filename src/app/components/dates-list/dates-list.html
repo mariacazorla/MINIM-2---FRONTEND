@@ -102,7 +102,7 @@
             </td>
             <td class="actions">
               @if (canRequest(date)) {
-                <a class="button secondary" [routerLink]="['/dates', date._id, 'requests/new']">Nueva solicitud</a>
+                <a class="button secondary" [routerLink]="['/dates', date._id, 'requests', 'new']">Nueva solicitud</a>
               }
               <button type="button" class="secondary" [disabled]="date.extended" (click)="extend(date)">
                 Prórroga +24 h

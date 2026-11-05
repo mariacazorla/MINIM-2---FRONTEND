@@ -73,6 +73,14 @@ describe('DatesList', () => {
     expect(row?.textContent).toContain('Eliminar');
   });
 
+  it('links to the request form for the selected date without encoding the slash', async () => {
+    await setup('user');
+    const link = (fixture.nativeElement as HTMLElement).querySelector('tbody a');
+
+    expect(link?.textContent).toContain('Nueva solicitud');
+    expect(link?.getAttribute('href')).toBe('/dates/d1/requests/new');
+  });
+
   it('changes tab and asks for that status from the first page', async () => {
     await setup('user');
     component.selectTab('');
